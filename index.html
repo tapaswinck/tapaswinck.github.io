@@ -261,6 +261,26 @@
     color: var(--muted);
   }
 
+  /* ── VIDEO ── */
+  .demo {
+    margin: 0.75rem 0 0.4rem;
+    border: 1px solid var(--border);
+    background: var(--accent-bg);
+  }
+
+  .demo video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .demo-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
   /* ── FOOTER ── */
   footer {
     margin-top: 3rem;
@@ -285,14 +305,17 @@
 
 <header>
   <h1>Chiruvanuru Kumar Tapaswin</h1>
-  <div class="subtitle">Physics &amp; Mathematics — Washington College</div>
+  <div class="subtitle">Scientific machine learning · Physics &amp; Mathematics, Washington College</div>
   <div class="contact-line">
     <a href="mailto:tapaswinck@gmail.com">tapaswinck@gmail.com</a>
     <a href="https://github.com/tapaswinck" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.linkedin.com/in/chiruvanuru-kumar-tapaswin" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="Chiruvanuru_Kumar_Tapaswin_Academic_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
   </div>
   <nav>
     <a href="#about">About</a>
+    <a href="#current">Current work</a>
+    <a href="#thesis">Thesis</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
@@ -305,51 +328,120 @@
   <p>
     I am a recent graduate in Physics and Mathematics from Washington College (GPA 3.689/4.00),
     with research experience spanning high-energy particle physics, astrophysics, and
-    computational engineering. My work has included a study of likelihood methods for
-    Beyond-the-Standard-Model Higgs-boson searches with the US ATLAS collaboration, an analysis
-    of proton-proton collision data from the ATLAS detector at CERN, and the validation of
-    Cosmic Inflation models against Planck satellite data.
+    computational engineering. My work has included a comparison of Boosted Decision Trees and
+    maximum-likelihood classifiers for Beyond Standard Model Higgs boson searches through the
+    US-ATLAS SUPER program, an analysis of simulated Di-Higgs collision data, and a cosmic-inflation
+    study comparing theoretical models with observational data.
   </p>
   <p>
-    Alongside this research, I have built systems-level and applied engineering experience:
-    deploying a ten-node high-performance computing cluster, and designing and building an
-    electric propulsion system for a competition sailing vessel. More recently, my independent
-    work has extended into machine learning, including physics-informed neural networks,
-    variational autoencoders, and Bayesian optimisation applied to aerospace design problems.
+    Since graduating, my work has centred on scientific machine learning. I co-founded
+    <a href="#current">Rheon</a> at Varynth AI Labs, where I lead engineering on ML surrogate models
+    trained on conjugate heat transfer simulations, so that cooling designs can be screened without
+    running a full simulation for each one. The questions I most want to study are how few expensive
+    simulations a surrogate really needs, and how far its predictions can be trusted.
   </p>
   <p>
-    I am currently based in India and am open to research, data science, and engineering roles.
+    Alongside this, I have built systems-level and applied engineering experience: deploying a
+    ten-node high-performance computing cluster, designing and building an electric propulsion
+    system for a competition sailing vessel, and independent projects applying physics-informed
+    neural networks, variational autoencoders, and Bayesian optimisation to aerospace design problems.
+  </p>
+  <p>
+    I am based in Jaipur, India, and am open to research positions, including PhD opportunities.
   </p>
 </section>
 
-<section id="experience">
-  <h2>Research experience</h2>
+<section id="current">
+  <h2>Current work</h2>
 
   <div class="entry">
     <div class="entry-head">
-      <span class="entry-role">Researcher, US ATLAS SUPER Program</span>
-      <span class="entry-date">May 2024 – Dec 2024</span>
+      <span class="entry-role">Co-founder &amp; Lead Engineer, Rheon</span>
+      <span class="entry-date">2026 – Present</span>
     </div>
-    <div class="entry-org">Washington College</div>
+    <div class="entry-org">Varynth AI Labs Pvt Ltd, Jaipur</div>
     <div class="entry-desc">
-      Conducted a comprehensive study of likelihood methods for Beyond-the-Standard-Model
-      Higgs-boson searches, in collaboration with researchers from multiple universities. Applied
-      kinematic analysis techniques in Python, C++, and ROOT, and investigated simulated events
-      using Boosted Decision Trees and likelihood methods to optimise detection algorithms.
+      Rheon is an AI thermal-surrogate workbench that lets hardware teams without in-house CFD screen
+      cooling designs and shortlist candidates for full simulation.
+      <div class="demo">
+        <video controls playsinline preload="none" poster="rheon-demo-poster.jpg">
+          <source src="rheon-guided-demo.mp4" type="video/mp4"/>
+          Your browser does not support embedded video.
+          <a href="rheon-guided-demo.mp4">Download the demo</a>.
+        </video>
+      </div>
+      <div class="demo-caption">Guided demo (2.5 min, no audio): from a customer specification to a cold-plate design, checked against CFD and exported as CAD.</div>
+      <ul>
+        <li>Developing ML surrogate models, trained on OpenFOAM conjugate heat transfer (CHT) simulations, that predict peak temperature, temperature rise, and pressure drop for liquid cold plates.</li>
+        <li>Built tooling that audits CFD cases for convergence and mass/energy balance before they are used as training data, and runs mesh-independence (grid convergence index) studies.</li>
+        <li>Developing an in-house GPU finite-volume CHT solver in C++/CUDA to replace OpenFOAM in the simulation pipeline.</li>
+        <li>Built a native C++ thermal screening workbench covering 13 component types and 11 correlation-based models; extending the pipeline to air-cooled heat sinks and electric-vehicle battery cooling plates.</li>
+      </ul>
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-head">
-      <span class="entry-role">Particle Physics Researcher</span>
+      <span class="entry-role">ExoManifold</span>
+      <span class="entry-date">Ongoing</span>
+    </div>
+    <div class="entry-org">Independent project</div>
+    <div class="entry-desc">
+      A machine-learning framework written from scratch in Python, alongside an astronomy/exoplanet
+      data pipeline, built to understand the methods from first principles rather than only through
+      libraries.
+      <div class="pub-link" style="margin-top:0.3rem"><a href="https://github.com/tapaswinck/ExoManifold" target="_blank" rel="noopener">Code →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="thesis">
+  <h2>Senior thesis</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-role">Comparative Study of Classification Techniques in BSM Higgs Boson Searches</span>
+      <span class="entry-date">2024</span>
+    </div>
+    <div class="entry-org">Washington College · Advisor: Dr. Suyog Shrestha (Physics); mathematical foundations with Dr. Dylan Poulsen (Mathematics)</div>
+    <div class="entry-desc">
+      Compared Boosted Decision Trees and a maximum-likelihood classifier, implemented in CERN's TMVA
+      toolkit, for separating simulated Beyond Standard Model Higgs signal events from pair-produced
+      top-quark background in the 1-lepton bbWW channel. On a dataset of 1,000 signal and 1,000
+      background events, the BDT reached a maximum significance of 24.44 versus 23.62 for the
+      likelihood method and retained more signal at its optimal cut.
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Research &amp; engineering experience</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-role">US-ATLAS SUPER Researcher</span>
+      <span class="entry-date">May 2024 – Dec 2024</span>
+    </div>
+    <div class="entry-org">Washington College / U.S. ATLAS</div>
+    <div class="entry-desc">
+      Conducted a research project on classifier performance for searches for additional Higgs
+      bosons using simulated ATLAS Large Hadron Collider data; the project continued into the
+      senior thesis. Trained and evaluated BDT and likelihood classifiers in TMVA using kinematic
+      variables from simulated signal and background processes, and connected the analysis with a
+      focused study of the mathematical and statistical foundations of the classification methods.
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-role">Undergraduate Researcher, ATLAS / Di-Higgs Data Analysis</span>
       <span class="entry-date">May 2022 – Aug 2022</span>
     </div>
-    <div class="entry-org">CERN / Washington College</div>
+    <div class="entry-org">Washington College</div>
     <div class="entry-desc">
-      Analysed proton-proton collision data from the ATLAS detector using Monte Carlo
-      simulations. Applied Boosted Decision Trees and Deep Neural Networks to improve signal
-      efficiency for the Di-Higgs process, achieving an approximate 30% increase in significance
-      through selection of uncorrelated kinematic variables.
+      Studied simulated proton-proton collision data for the Di-Higgs signal and pair-produced
+      top-quark background under Dr. Suyog Shrestha. Examined correlations among kinematic variables
+      and tested CPU usage for Boosted Decision Trees and Deep Neural Networks. Presented findings
+      with Eniya Jaber at the AstroPhilly regional conference hosted by Villanova University.
     </div>
   </div>
 
@@ -360,35 +452,36 @@
     </div>
     <div class="entry-org">Washington College</div>
     <div class="entry-desc">
-      Assisted faculty in validating theoretical Cosmic Inflation models against empirical Planck
-      satellite data using Mathematica. Developed mathematical models of early-universe growth
-      dynamics and refined them through iterative comparison with observational data.
+      Supported a cosmic-inflation study by using Mathematica to compare theoretical models with
+      observational data and to examine early-universe growth dynamics.
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-head">
-      <span class="entry-role">Lab Assistant, Particle Detector Experiments</span>
+      <span class="entry-role">Undergraduate Researcher, Particle Detector Laboratory Development</span>
       <span class="entry-date">May 2023 – Aug 2023</span>
     </div>
     <div class="entry-org">Washington College</div>
     <div class="entry-desc">
-      Benchmarked and documented experiments on the MINIPIX education-grade particle detector,
-      measuring the energy spectra of alpha, beta, gamma, and muon particles as a function of
-      shielding material and source separation, with data analysis in Python.
+      Benchmarked an education-grade MINIPIX particle detector and measured alpha, beta, gamma, and
+      muon energy spectra as functions of source separation and shielding material. Analyzed the
+      measurements in Python and documented experiments that became the basis for an undergraduate
+      Scientific Modeling and Data Analysis laboratory exercise.
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-head">
       <span class="entry-role">Systems Engineering Intern</span>
-      <span class="entry-date">Sept 2023 – Feb 2024</span>
+      <span class="entry-date">Sep 2023 – Feb 2024</span>
     </div>
-    <div class="entry-org">Washington College</div>
+    <div class="entry-org">Washington College · Computational Chemistry HPC</div>
     <div class="entry-desc">
-      Designed and deployed a ten-node high-performance computing cluster using Apache Hadoop for
-      the Computational Chemistry department, configuring network interfaces and switches to
-      improve throughput and reduce reliance on external computing resources.
+      Built and configured a 10-node Apache Hadoop cluster for a computational chemistry research
+      group under the supervision of Dr. Kyle Wilson, configuring switches and network interfaces
+      and supporting cluster operation to provide local computational capacity for the group.
+      Audited an upper-level Advanced Machine Learning reading course during the project.
     </div>
   </div>
 
@@ -487,15 +580,19 @@
     </tr>
     <tr>
       <td>ML &amp; AI</td>
-      <td>PyTorch, TensorFlow, scikit-learn, CUDA, Qiskit — BDTs, DNNs, PINNs, VAEs</td>
+      <td>PyTorch, TensorFlow, scikit-learn — surrogate models, BDTs, DNNs, PINNs, VAEs</td>
     </tr>
     <tr>
       <td>Scientific computing</td>
-      <td>NumPy, SciPy, SymPy, pandas, Matplotlib, ROOT, OpenFOAM, Monte Carlo methods</td>
+      <td>NumPy, SciPy, SymPy, pandas, Matplotlib, ROOT/TMVA</td>
+    </tr>
+    <tr>
+      <td>Simulation &amp; HPC</td>
+      <td>OpenFOAM, conjugate heat transfer, finite-volume methods, mesh-independence (GCI) studies, C++/CUDA</td>
     </tr>
     <tr>
       <td>Infrastructure</td>
-      <td>HPC clusters, Apache Hadoop, networking/NICs, Linux systems administration</td>
+      <td>Apache Hadoop cluster configuration, network setup, Linux</td>
     </tr>
   </table>
 </section>
@@ -506,39 +603,39 @@
 
     <li class="award-item">
       <div class="award-title">Next Genius Foundation Scholarship</div>
-      <div class="award-desc">$112,000 scholarship to attend Washington College, awarded for academic excellence.</div>
+      <div class="award-desc">$112,000 scholarship to attend Washington College.</div>
     </li>
 
     <li class="award-item">
       <div class="award-title">Pi Mu Epsilon — National Mathematics Honor Society</div>
-      <div class="award-desc">Inducted for exceptional mathematical achievement.</div>
+      <div class="award-desc">National Mathematics Honor Society.</div>
     </li>
 
     <li class="award-item">
       <div class="award-title">John S. Toll Prize in Physics</div>
-      <div class="award-desc">Awarded for showcasing exceptional promise in the field of physics at Washington College.</div>
+      <div class="award-desc">Washington College.</div>
     </li>
 
     <li class="award-item">
       <div class="award-title">Tai Sung An Memorial Prize</div>
-      <div class="award-desc">Awarded for exemplifying the benefits of intercultural education at Washington College.</div>
+      <div class="award-desc">Washington College.</div>
     </li>
 
     <li class="award-item">
-      <div class="award-title">US ATLAS SUPER Grant, 2024</div>
-      <div class="award-desc">$6,000 research grant for sensitivity studies in BSM Higgs-boson searches.</div>
+      <div class="award-title">US-ATLAS SUPER Award, 2024</div>
+      <div class="award-desc">$6,000 research award supporting the senior research project.</div>
     </li>
 
     <li class="award-item">
-      <div class="award-title">Conference talk, AstroPhilly22</div>
-      <div class="award-desc">"Higgs Boson as a Tool for Search for New Laws of Physics at CERN's Large Hadron Collider." Villanova University, 2022.</div>
+      <div class="award-title">Conference talk, AstroPhilly 2022</div>
+      <div class="award-desc">"Higgs Boson as a Tool for the Search for New Laws of Physics at CERN's Large Hadron Collider." AstroPhilly, Villanova University, August 2022. Co-presented with Eniya Jaber.</div>
     </li>
 
   </ul>
 </section>
 
 <footer>
-  <p>Chiruvanuru Kumar Tapaswin · Last updated 2026</p>
+  <p>Chiruvanuru Kumar Tapaswin · Last updated December 2026</p>
 </footer>
 
 </body>
